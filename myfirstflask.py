@@ -11,7 +11,7 @@ def helloworld():
 
 @app.route("/aiprototype")  
 def hellokku():
-    return """<h1>AI Prototype</h1><p>Department of Statistics, Khon Kaen University</p>"""
+    return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
 
 if __name__ == "__main__":   # run code 
