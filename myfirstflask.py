@@ -9,6 +9,10 @@ app = Flask(__name__)
 def helloworld():
     return "Hello, World! IwarinInwza007"
 
+@app.route("/aiprototype")  
+def hellokku():
+    return "AI Prototype \n Department of Statistics, Khon Kaen University"
+
 
 if __name__ == "__main__":   # run code 
     app.run(host='0.0.0.0',debug=True,port=5002)#host='localhost' = run on internet ,port=5002
