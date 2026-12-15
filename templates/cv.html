@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cv.name }} | CV</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="lang-th">
+
+{% macro t(x) %}<span class="th">{{ x.th }}</span><span class="en">{{ x.en }}</span>{% endmacro %}
+
+<!-- ===== NAV ===== -->
+<div class="nav"><div class="nav-in">
+  <div class="logo">in</div>
+  <input class="search" id="searchBox" placeholder="ค้นหา skill / Search skills">
+  <div class="nav-btns">
+    <button class="pill" id="langBtn">TH / EN</button>
+    <button class="pill" id="themeBtn">🌙</button>
+    <a class="pill" href="{{ url_for('hellokku') }}" style="text-decoration:none">AI Prototype</a>
+  </div>
+</div></div>
+
+<div class="wrap">
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="card">
+    <div class="cover">
+      <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <path d="M0,40 C150,80 350,0 600,40 C850,80 1050,0 1200,40 L1200,80 L0,80 Z" fill="rgba(255,255,255,.18)"/>
+        <path d="M0,55 C200,20 400,80 650,50 C900,20 1050,70 1200,50 L1200,80 L0,80 Z" fill="rgba(255,255,255,.28)"/>
+      </svg>
+    </div>
+    <div class="avatar">{{ cv.initials }}<img src="{{ url_for('static', filename='profile.jpg') }}" alt="{{ cv.name }}" onerror="this.remove()"></div>
+    <div class="hero-body">
+      <h1>{{ cv.name }}</h1>
+      <p class="headline">{{ t(cv.headline) }}</p>
+      <p class="muted">{{ t(cv.location) }} · <a class="link" href="#contact">{{ t({'th':'ข้อมูลติดต่อ','en':'Contact info'}) }}</a></p>
+      <div class="school"><i>KKU</i>{{ cv.school_short }}</div>
+      <div class="actions">
+        <button class="pill fill" id="connectBtn">{{ t({'th':'เชื่อมต่อ','en':'Connect'}) }}</button>
+        <a class="pill" href="mailto:{{ cv.email }}" style="text-decoration:none">{{ t({'th':'ส่งข้อความ','en':'Message'}) }}</a>
+        <button class="pill gray" id="copyBtn">{{ t({'th':'คัดลอกลิงก์โปรไฟล์','en':'Copy profile link'}) }}</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="card pad">
+    <h2>{{ t({'th':'เกี่ยวกับ','en':'About'}) }}</h2>
+    <div id="aboutText" class="clamp">
+      <p style="margin:0 0 8px">{{ t(cv.about) }}</p>
+      <p style="margin:0">{{ t(cv.about_more) }}</p>
+    </div>
+    <button class="more-btn" id="aboutBtn">{{ t({'th':'…ดูเพิ่มเติม','en':'…see more'}) }}</button>
+  </section>
+
+  <!-- ===== PROJECTS / EXPERIENCE ===== -->
+  <section class="card pad">
+    <h2>{{ t({'th':'ประสบการณ์และโครงงาน','en':'Experience & Projects'}) }}</h2>
+    {% for p in cv.projects %}
+    <div class="item">
+      <div class="ico">{{ loop.index }}</div>
+      <div>
+        <h3>{{ t(p.title) }}</h3>
+        <div class="muted">{{ t(p.org) }}</div>
+        <div class="muted">{{ t(p.period) }}</div>
+        <ul>
+          <span class="th">{% for b in p.bullets.th %}<li>{{ b }}</li>{% endfor %}</span>
+          <span class="en">{% for b in p.bullets.en %}<li>{{ b }}</li>{% endfor %}</span>
+        </ul>
+        <div class="tags">{% for tg in p.tags %}<span class="tag">{{ tg }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section class="card pad">
+    <h2>{{ t({'th':'การศึกษา','en':'Education'}) }}</h2>
+    {% for e in cv.education %}
+    <div class="item">
+      <div class="ico" style="background:#8c1d2f;color:#fff">KKU</div>
+      <div>
+        <h3>{{ t(e.school) }}</h3>
+        <div>{{ t(e.degree) }}</div>
+        <div class="muted">{{ t(e.period) }}</div>
+        <p style="font-size:14px;margin:8px 0 0">{{ t(e.desc) }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="card pad">
+    <h2>{{ t({'th':'ทักษะ','en':'Skills'}) }}</h2>
+    <div class="filters" id="filters">
+      <button class="chip active" data-cat="all">All</button>
+      <button class="chip" data-cat="prog">Programming</button>
+      <button class="chip" data-cat="ml">ML / DL</button>
+      <button class="chip" data-cat="stat">Statistics</button>
+      <button class="chip" data-cat="data">Data & Tools</button>
+    </div>
+    <div id="skillList">
+      {% for s in cv.skills %}
+      <div class="skill" data-cat="{{ s.cat }}">{{ s.name }}</div>
+      {% endfor %}
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="side">
+  <section class="card pad" id="contact">
+    <h3 style="margin-bottom:8px">{{ t({'th':'ข้อมูลติดต่อ','en':'Contact'}) }}</h3>
+    <div class="row"><span>Email</span><a href="mailto:{{ cv.email }}">{{ cv.email }}</a></div>
+    <div class="row"><span>LinkedIn</span><a href="#">{{ cv.linkedin }}</a></div>
+    <div class="row"><span>GitHub</span><a href="#">{{ cv.github }}</a></div>
+    <div class="row"><span>Kaggle</span><a href="https://{{ cv.kaggle }}" target="_blank" rel="noopener">{{ cv.kaggle }}</a></div>
+  </section>
+  <section class="card pad">
+    <h3 style="margin-bottom:8px">{{ t({'th':'ภาษา','en':'Languages'}) }}</h3>
+    {% for l in cv.languages %}
+    <div class="row"><strong>{{ t(l.name) }}</strong><span class="muted">{{ t(l.level) }}</span></div>
+    {% endfor %}
+  </section>
+</aside>
+</div>
+
+<footer>© {{ cv.name }} · Flask + HTML + CSS + JavaScript · Department of Statistics, Khon Kaen University</footer>
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
