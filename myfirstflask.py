@@ -1,7 +1,7 @@
-from urllib import request
-
-from flask import Flask, render_template, url_for
-from cv_data import CV          # ข้อมูล CV อยู่ในไฟล์ cv_data.py
+from flask import Flask,  flash, redirect, request, render_template, make_response, url_for
+import json
+import sys 
+#import pandas as pd
 
 app = Flask(__name__)           # หา templates/ และ static/ ข้างไฟล์นี้อัตโนมัติ
 
