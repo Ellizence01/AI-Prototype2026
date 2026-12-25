@@ -1,3 +1,5 @@
+from urllib import request
+
 from flask import Flask, render_template, url_for
 from cv_data import CV          # ข้อมูล CV อยู่ในไฟล์ cv_data.py
 
@@ -13,6 +15,12 @@ def helloworld():
 def hellokku():
     return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
+@app.route('/receive_get', methods=['GET'])
+def web_service_API_GET():
+    msg = request.args.get('msg')
+    name = request.args.get('name')
+    print(f'the input message from GET is {msg} from {name}.')
+    return f'{msg} from {name} received !'
 
 @app.route("/IwarinCV")         # หน้า CV สไตล์ LinkedIn
 def iwarin_cv():
